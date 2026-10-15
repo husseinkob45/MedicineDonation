@@ -1,0 +1,140 @@
+/* Reset some default styles for cleaner layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f7f7;  /* Light background color */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;  /* Ensures form does not stretch too wide */
+    margin: 20px auto;
+    padding: 10px;
+}
+
+.form-container {
+    background: #fff;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #28a745;  /* Green color for heading */
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.register-form label {
+    font-size: 1.1rem;
+    color: #555;
+    text-align: left;
+    font-weight: 500;
+}
+
+.register-form input,
+.register-form select {
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+    border-color: #28a745;  /* Green border color for focus */
+}
+
+.register-form button {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+}
+
+.register-form button:hover {
+    background-color: #218838;  /* Darker green on hover */
+}
+
+.register-form button:active {
+    background-color: #1e7e34;
+    transform: scale(0.98);
+}
+
+.register-form button:focus {
+    outline: none;
+}
+
+/* Simple animation for the form */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .container {
+        max-width: 90%;  /* Ensures proper spacing on smaller screens */
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .register-form label {
+        font-size: 1rem;
+    }
+
+    .register-form input,
+    .register-form select {
+        font-size: 0.9rem;
+    }
+
+    .register-form button {
+        font-size: 1rem;
+    }
+}

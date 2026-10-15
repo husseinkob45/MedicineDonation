@@ -1,0 +1,135 @@
+/* Reset some default styles for cleaner layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f7f7;  /* Light background color */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;  /* Adjust to a more compact width */
+    margin: 0 auto;
+    transform: scale(0.9); /* Shrink content to 90% size */
+    transform-origin: center;
+}
+
+.form-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #28a745;  /* Green color for heading, matching your homepage */
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form label {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.login-form input {
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.login-form input:focus {
+    border-color: #28a745;  /* Green border color for focus */
+}
+
+.login-form button {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    background-color: #28a745;  /* Green color for button */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.login-form button:hover {
+    background-color: #218838;  /* Darker green on hover */
+}
+
+.login-form button:active {
+    background-color: #1e7e34;  /* Even darker green on active click */
+    transform: scale(0.98);  /* Slightly shrink the button when clicked */
+}
+
+.login-form button:focus {
+    outline: none;
+}
+
+/* Simple animation for the form */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .container {
+        transform: scale(1);  /* Restore full size on mobile */
+    }
+
+    .form-container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .login-form label {
+        font-size: 1rem;
+    }
+
+    .login-form input {
+        font-size: 0.9rem;
+    }
+
+    .login-form button {
+        font-size: 1rem;
+    }
+}
