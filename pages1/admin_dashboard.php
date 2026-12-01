@@ -4,7 +4,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 // DB Connection
-$conn = new mysqli('localhost', 'root', '', 'med_donation');
+require __DIR__ . '/db.php';
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }

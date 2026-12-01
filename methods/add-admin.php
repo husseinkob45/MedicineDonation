@@ -1,21 +1,23 @@
 <?php
-// Enable error reporting for debugging
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-
-// Include database connection
-include('../pages1/db.php');
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+require __DIR__ . '/../pages1/db.php';
 
 // Check if the database is connected
 if (!$conn) {
     die("Database connection failed: " . mysqli_connect_error());
 }
 
-// Admin details
-$username = "hsenkob";
-$email = "husseinkob45@gmail.com";
-$password = "hsenkob313"; // Plaintext password
-$phone = "71330535";
+foreach (['username', 'email', 'password', 'phone'] as $field) {
+    $value = getenv('MEDICINE_ADMIN_' . strtoupper($field));
+    if ($value === false || $value === '') {
+        fwrite(STDERR, "Missing administrator setting for $field.\n");
+        exit(1);
+    }
+    $field = $value;
+}
 $role = "admin";
 
 // Hash the password for security
